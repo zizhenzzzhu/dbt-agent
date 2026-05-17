@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/macros/generate_schema_name.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/macros/privacy.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/core/core_cards.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/core/core_disputes.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/core/core_transactions.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/core/core_user_personal_data.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/intermediate/int_card_transaction_activity.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/intermediate/int_transaction_dispute_flags.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/marts/mart_card_payment_risk.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/marts/mart_transaction_risk_features.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/staging/stg_raw_payments__card_events.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/staging/stg_raw_payments__dispute_events.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/staging/stg_raw_payments__transaction_events.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/models/staging/stg_raw_payments__user_personal_data_events.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/snapshots/cards_snapshot.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/tests/assert_dispute_amounts_non_negative.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/tests/assert_transaction_amounts_non_negative.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/tests/assert_trust_safety_requires_processing_consent.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/tests/assert_user_pii_email_redacted.sql" dialect="GenericSQL" />
+  </component>
+</project>
