@@ -1,0 +1,69 @@
+{
+  "name": "transaction_risk_features",
+  "layer": "mart",
+  "description": "Transaction-grain risk feature table for high-volume payment monitoring.",
+  "business_purpose": "Expose transaction-level risk features for operations, fraud review, and model scoring.",
+  "grain": "transaction",
+  "estimated_rows": 500000000,
+  "incremental": true,
+  "unique_key": "transaction_id",
+  "event_time_column": "transaction_at",
+  "lookback_days": 3,
+  "dependencies": [
+    "core_transactions"
+  ],
+  "select_expressions": [
+    "core_transactions.transaction_id",
+    "core_transactions.card_id",
+    "core_transactions.user_id",
+    "core_transactions.amount",
+    "core_transactions.currency",
+    "core_transactions.transaction_status",
+    "core_transactions.authorization_result",
+    "core_transactions.has_dispute",
+    "core_transactions.transaction_at"
+  ],
+  "columns": [
+    {
+      "name": "transaction_id",
+      "description": "Unique payment transaction identifier.",
+      "tests": [
+        "not_null",
+        "unique"
+      ]
+    },
+    {
+      "name": "card_id",
+      "description": "Card used for the transaction."
+    },
+    {
+      "name": "user_id",
+      "description": "User associated with the transaction."
+    },
+    {
+      "name": "amount",
+      "description": "Transaction amount."
+    },
+    {
+      "name": "currency",
+      "description": "ISO currency code."
+    },
+    {
+      "name": "transaction_status",
+      "description": "Normalized transaction status."
+    },
+    {
+      "name": "authorization_result",
+      "description": "Authorization decision returned by the processor."
+    },
+    {
+      "name": "has_dispute",
+      "description": "Whether the transaction has a dispute."
+    },
+    {
+      "name": "transaction_at",
+      "description": "Transaction event timestamp."
+    }
+  ]
+}
+

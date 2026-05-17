@@ -1,0 +1,63 @@
+version: 2
+
+semantic_models:
+  - name: payment_risk
+    description: Semantic model for card payment risk monitoring.
+    model: ref('mart_card_payment_risk')
+    defaults:
+      agg_time_dimension: most_recent_transaction_at
+    entities:
+      - name: user
+        type: primary
+        expr: user_id
+    dimensions:
+      - name: country
+        type: categorical
+      - name: kyc_status
+        type: categorical
+      - name: trust_safety_status
+        type: categorical
+      - name: payment_risk_segment
+        type: categorical
+      - name: most_recent_transaction_at
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: users
+        description: Count of users.
+        agg: count_distinct
+        expr: user_id
+      - name: card_count
+        description: Total cards.
+        agg: sum
+      - name: transaction_count
+        description: Total transactions.
+        agg: sum
+      - name: approved_amount
+        description: Total approved transaction amount.
+        agg: sum
+      - name: dispute_count
+        description: Total disputes.
+        agg: sum
+
+metrics:
+  - name: payment_risk_user_count
+    description: Count of users by payment risk dimensions.
+    type: simple
+    label: Payment Risk User Count
+    type_params:
+      measure: users
+  - name: payment_approved_amount
+    description: Approved payment amount.
+    type: simple
+    label: Payment Approved Amount
+    type_params:
+      measure: approved_amount
+  - name: payment_dispute_count
+    description: Count of payment disputes.
+    type: simple
+    label: Payment Dispute Count
+    type_params:
+      measure: dispute_count
+

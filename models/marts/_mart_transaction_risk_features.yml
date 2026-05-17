@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: mart_transaction_risk_features
+    description: Transaction-grain risk feature table for high-volume payment monitoring.
+    meta:
+      rag_context: E:/pycharm_pro/PythonProject/ai_agent/rag/payment_data_dictionary.md
+      incremental_recommended: true
+      incremental_unique_key: transaction_id
+      incremental_event_time_column: transaction_at
+      incremental_lookback_days: 3
+      incremental_reasons:
+        - spec sets incremental=true
+        - estimated_rows is 500,000,000, above 100,000,000
+        - spec describes the model as large, high-volume, append-only, or event-scale
+        - depends on high-volume payment event context: core_transactions
+    columns:
+      - name: transaction_id
+        description: Unique payment transaction identifier.
+        tests:
+          - not_null
+          - unique
+      - name: card_id
+        description: Card used for the transaction.
+      - name: user_id
+        description: User associated with the transaction.
+      - name: amount
+        description: Transaction amount.
+      - name: currency
+        description: ISO currency code.
+      - name: transaction_status
+        description: Normalized transaction status.
+      - name: authorization_result
+        description: Authorization decision returned by the processor.
+      - name: has_dispute
+        description: Whether the transaction has a dispute.
+      - name: transaction_at
+        description: Transaction event timestamp.

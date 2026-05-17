@@ -1,0 +1,13 @@
+edwh_dbt:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: "{{ env_var('DBT_ADAPTER', 'postgres') }}"
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      user: "{{ env_var('DBT_USER', 'edwh') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'edwh') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | as_number }}"
+      dbname: "{{ env_var('DBT_DATABASE', 'edwh') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'analytics') }}"
+      threads: "{{ env_var('DBT_THREADS', '4') | as_number }}"
+

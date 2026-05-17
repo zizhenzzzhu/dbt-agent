@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+WORKDIR /usr/app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir "dbt-core>=1.8,<2.0" "dbt-postgres>=1.8,<2.0"
+
+COPY . .
+RUN chmod +x /usr/app/entrypoint.sh
+
+ENV DBT_PROFILES_DIR=/usr/app
+
+ENTRYPOINT ["/usr/app/entrypoint.sh"]

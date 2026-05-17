@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: mart_card_payment_risk
+    description: Business-facing payment risk mart for card transaction monitoring.
+    columns:
+      - name: user_id
+        description: Unique user identifier.
+        tests:
+          - not_null
+          - unique
+      - name: email_hash
+        description: One-way hash of the user email address.
+      - name: email_redacted
+        description: Redacted email address for restricted operational review.
+      - name: country
+        description: User country.
+      - name: kyc_status
+        description: Current KYC status.
+      - name: trust_safety_status
+        description: Trust and safety review status.
+      - name: is_trust_safety_approved
+        description: Whether the user passed trust and safety review.
+      - name: card_count
+        description: Number of cards associated with the user.
+      - name: transaction_count
+        description: Number of transactions associated with the user.
+      - name: approved_transaction_count
+        description: Number of approved transactions.
+      - name: declined_transaction_count
+        description: Number of declined transactions.
+      - name: approved_amount
+        description: Sum of approved transaction amounts.
+      - name: dispute_count
+        description: Number of disputes associated with the user.
+      - name: disputed_amount
+        description: Sum of disputed amounts associated with the user.
+      - name: most_recent_transaction_at
+        description: Most recent transaction timestamp.
+      - name: payment_risk_segment
+        description: Payment risk segment derived from trust and safety, dispute, and decline signals.
+        tests:
+          - accepted_values:
+              values:
+                - restricted
+                - high_dispute_activity
+                - high_decline_activity
+                - standard

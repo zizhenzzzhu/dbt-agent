@@ -1,0 +1,2 @@
+{"event_id":"evt_dsp_001","payload":{"dispute_id":"dsp_001","transaction_id":"txn_001","user_id":"usr_001","dispute_status":"open","dispute_reason":"fraud","dispute_amount":"125.35","currency":"USD","opened_at":"2026-05-16T08:00:00Z","resolved_at":null},"loaded_at":"2026-05-16T08:05:00Z"}
+

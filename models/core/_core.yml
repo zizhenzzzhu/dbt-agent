@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: core_cards
+    description: Card table with current card attributes and card-level transaction activity.
+    columns:
+      - name: card_id
+        description: Unique card identifier.
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: User that owns the card.
+        tests:
+          - not_null
+      - name: card_brand
+        description: Payment network or brand.
+      - name: card_type
+        description: Card funding type.
+      - name: issuing_country
+        description: Country where the card was issued.
+      - name: last4
+        description: Last four digits of the card number.
+      - name: card_status
+        description: Current card lifecycle status.
+      - name: transaction_count
+        description: Number of transactions attempted on the card.
+      - name: approved_transaction_count
+        description: Number of approved transactions.
+      - name: declined_transaction_count
+        description: Number of declined transactions.
+      - name: approved_amount
+        description: Sum of approved transaction amounts.
+
+  - name: core_transactions
+    description: Transaction table enriched with card context and dispute flags.
+    columns:
+      - name: transaction_id
+        description: Unique payment transaction identifier.
+        tests:
+          - not_null
+          - unique
+      - name: card_id
+        description: Card used for the transaction.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('core_cards')
+              field: card_id
+      - name: user_id
+        description: User associated with the transaction.
+      - name: amount
+        description: Transaction amount.
+      - name: currency
+        description: ISO currency code.
+      - name: transaction_status
+        description: Normalized transaction status.
+      - name: has_dispute
+        description: Whether the transaction has at least one dispute.
+
+  - name: core_disputes
+    description: Dispute table enriched with transaction and card context.
+    columns:
+      - name: dispute_id
+        description: Unique dispute identifier.
+        tests:
+          - not_null
+          - unique
+      - name: transaction_id
+        description: Transaction associated with the dispute.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('core_transactions')
+              field: transaction_id
+      - name: user_id
+        description: User associated with the dispute.
+      - name: card_id
+        description: Card associated with the disputed transaction.
+      - name: dispute_status
+        description: Current dispute status.
+      - name: dispute_reason
+        description: Reason code for the dispute.
+      - name: dispute_amount
+        description: Disputed amount.
+
+  - name: core_user_personal_data
+    description: Protected user personal data table with raw PII hashed or redacted for trust and safety control.
+    config:
+      tags:
+        - pii
+        - restricted
+        - trust_safety
+      meta:
+        contains_pii: true
+        access: restricted
+        trust_safety_review_required: true
+        raw_pii_exposed: false
+    columns:
+      - name: user_id
+        description: Unique user identifier.
+        tests:
+          - not_null
+          - unique
+      - name: email_hash
+        description: One-way hash of the user email address.
+      - name: email_redacted
+        description: Redacted email address safe for restricted operational review.
+      - name: phone_hash
+        description: One-way hash of the user phone number.
+      - name: full_name_hash
+        description: One-way hash of the user's full legal name.
+      - name: date_of_birth_hash
+        description: One-way hash of the user's date of birth.
+      - name: address_hash
+        description: One-way hash of the user's address fields.
+      - name: city
+        description: User city retained for trust and safety workflows.
+      - name: region
+        description: User region retained for trust and safety workflows.
+      - name: country
+        description: User country.
+      - name: kyc_status
+        description: Current KYC status.
+      - name: trust_safety_status
+        description: Trust and safety review status.
+      - name: is_trust_safety_approved
+        description: Whether the user has passed trust and safety review.
+      - name: has_processing_consent
+        description: Whether consent timestamp is present.

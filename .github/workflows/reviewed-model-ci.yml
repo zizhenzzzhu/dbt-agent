@@ -1,0 +1,32 @@
+name: Reviewed dbt model CI
+
+on:
+  pull_request:
+    paths:
+      - "models/**/*.sql"
+      - "models/**/*.yml"
+      - "models/**/*.yaml"
+      - "semantic/**/*.sql"
+      - "semantic/**/*.yml"
+      - "semantic/**/*.yaml"
+
+jobs:
+  reviewed-model-change:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate only reviewed model files changed
+        run: python scripts/ci_checks/check_reviewed_model_change.py --base-ref origin/${{ github.base_ref }}
+
+      - name: Run project CI checks
+        run: python scripts/ci_checks/run_ci_checks.py
+

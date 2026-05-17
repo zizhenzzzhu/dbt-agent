@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: edwh
+      POSTGRES_PASSWORD: edwh
+      POSTGRES_DB: edwh
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      POST: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "2375:2375"
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfileairflow
+    depends_on:
+      - postgres
+      - docker-proxy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://edwh:edwh@postgres:5432/edwh
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+      DBT_TARGET: dev
+      DBT_HOST: postgres
+      DBT_USER: edwh
+      DBT_PASSWORD: edwh
+      DBT_DATABASE: edwh
+      DBT_SCHEMA: analytics
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/opt/airflow/edwh-dbt
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true &&
+      airflow webserver & airflow scheduler"
+
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfiledbt
+    depends_on:
+      - postgres
+    environment:
+      DBT_TARGET: dev
+      DBT_HOST: postgres
+      DBT_USER: edwh
+      DBT_PASSWORD: edwh
+      DBT_DATABASE: edwh
+      DBT_SCHEMA: analytics
+    volumes:
+      - .:/usr/app
+
+volumes:
+  postgres_data:
+

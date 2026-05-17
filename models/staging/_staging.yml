@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: stg_raw_payments__card_events
+    description: Cleaned card lifecycle events extracted from raw JSON payloads.
+    columns:
+      - name: event_id
+        description: Unique raw event identifier.
+        tests:
+          - not_null
+          - unique
+      - name: card_id
+        description: Unique card identifier.
+        tests:
+          - not_null
+      - name: user_id
+        description: User that owns the card.
+        tests:
+          - not_null
+      - name: card_brand
+        description: Payment network or brand.
+      - name: card_type
+        description: Card funding type.
+      - name: issuing_country
+        description: Country where the card was issued.
+      - name: last4
+        description: Last four digits of the card number.
+      - name: card_status
+        description: Current card lifecycle status.
+      - name: card_created_at
+        description: Timestamp when the card was created.
+      - name: card_updated_at
+        description: Timestamp when the card was last updated.
+      - name: loaded_at
+        description: Warehouse load timestamp.
+
+  - name: stg_raw_payments__transaction_events
+    description: Cleaned card transaction events extracted from raw JSON payloads.
+    columns:
+      - name: event_id
+        description: Unique raw event identifier.
+        tests:
+          - not_null
+          - unique
+      - name: transaction_id
+        description: Unique payment transaction identifier.
+        tests:
+          - not_null
+      - name: card_id
+        description: Card used for the transaction.
+        tests:
+          - not_null
+      - name: user_id
+        description: User associated with the transaction.
+        tests:
+          - not_null
+      - name: transaction_status
+        description: Normalized transaction status.
+      - name: authorization_result
+        description: Authorization decision returned by the processor.
+      - name: amount
+        description: Transaction amount.
+      - name: currency
+        description: ISO currency code.
+      - name: merchant_id
+        description: Merchant identifier.
+      - name: merchant_category_code
+        description: Merchant category code.
+      - name: merchant_country
+        description: Merchant country.
+      - name: is_card_present
+        description: Whether the card was physically present.
+      - name: transaction_at
+        description: Transaction timestamp.
+      - name: loaded_at
+        description: Warehouse load timestamp.
+
+  - name: stg_raw_payments__dispute_events
+    description: Cleaned dispute events extracted from raw JSON payloads.
+    columns:
+      - name: event_id
+        description: Unique raw event identifier.
+        tests:
+          - not_null
+          - unique
+      - name: dispute_id
+        description: Unique dispute identifier.
+        tests:
+          - not_null
+      - name: transaction_id
+        description: Transaction associated with the dispute.
+        tests:
+          - not_null
+      - name: user_id
+        description: User associated with the dispute.
+      - name: dispute_status
+        description: Current dispute status.
+      - name: dispute_reason
+        description: Reason code for the dispute.
+      - name: dispute_amount
+        description: Disputed amount.
+      - name: currency
+        description: ISO currency code.
+      - name: opened_at
+        description: Timestamp when the dispute was opened.
+      - name: resolved_at
+        description: Timestamp when the dispute was resolved.
+      - name: loaded_at
+        description: Warehouse load timestamp.
+
+  - name: stg_raw_payments__user_personal_data_events
+    description: Cleaned user personal data extracted from raw JSON payloads. This staging model is restricted.
+    config:
+      tags:
+        - pii
+        - restricted
+        - trust_safety
+      meta:
+        contains_pii: true
+        access: restricted
+        trust_safety_review_required: true
+    columns:
+      - name: event_id
+        description: Unique raw event identifier.
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: Unique user identifier.
+        tests:
+          - not_null
+      - name: email
+        description: User email address. Restricted PII.
+      - name: phone_number
+        description: User phone number. Restricted PII.
+      - name: full_name
+        description: User full legal name. Restricted PII.
+      - name: date_of_birth
+        description: User date of birth. Restricted PII.
+      - name: address_line1
+        description: User address line 1. Restricted PII.
+      - name: address_line2
+        description: User address line 2. Restricted PII.
+      - name: city
+        description: User city. Restricted PII.
+      - name: region
+        description: User region or state. Restricted PII.
+      - name: postal_code
+        description: User postal code. Restricted PII.
+      - name: country
+        description: User country.
+      - name: kyc_status
+        description: Current KYC status.
+      - name: trust_safety_status
+        description: Trust and safety review status.
+      - name: consent_to_process_at
+        description: Timestamp when the user consented to data processing.
+      - name: user_updated_at
+        description: Timestamp when user data was last updated.
+      - name: loaded_at
+        description: Warehouse load timestamp.

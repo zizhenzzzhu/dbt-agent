@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+target/
+dbt_packages/
+logs/
+airflow/logs/
+airflow/plugins/
+airflow/standalone_admin_password.txt
+

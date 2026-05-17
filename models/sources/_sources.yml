@@ -1,0 +1,79 @@
+version: 2
+
+sources:
+  - name: raw_payments
+    description: Raw card payment event data landed from upstream systems as JSON payloads.
+    database: "{{ env_var('DBT_RAW_DATABASE', target.database) }}"
+    schema: "{{ env_var('DBT_RAW_SCHEMA', 'raw_payments') }}"
+    freshness:
+      warn_after:
+        count: 24
+        period: hour
+      error_after:
+        count: 48
+        period: hour
+    loaded_at_field: loaded_at
+    tables:
+      - name: card_events
+        description: Raw card lifecycle events. Business attributes are stored in the `payload` JSON document.
+        columns:
+          - name: event_id
+            description: Unique raw event identifier.
+            tests:
+              - not_null
+              - unique
+          - name: payload
+            description: JSON payload containing card attributes.
+            tests:
+              - not_null
+          - name: loaded_at
+            description: Timestamp when the record landed in the warehouse.
+
+      - name: transaction_events
+        description: Raw card transaction events. Business attributes are stored in the `payload` JSON document.
+        columns:
+          - name: event_id
+            description: Unique raw event identifier.
+            tests:
+              - not_null
+              - unique
+          - name: payload
+            description: JSON payload containing transaction attributes.
+            tests:
+              - not_null
+          - name: loaded_at
+            description: Timestamp when the record landed in the warehouse.
+
+      - name: dispute_events
+        description: Raw dispute and chargeback events. Business attributes are stored in the `payload` JSON document.
+        columns:
+          - name: event_id
+            description: Unique raw event identifier.
+            tests:
+              - not_null
+              - unique
+          - name: payload
+            description: JSON payload containing dispute attributes.
+            tests:
+              - not_null
+          - name: loaded_at
+            description: Timestamp when the record landed in the warehouse.
+
+      - name: user_personal_data_events
+        description: Raw user personal data events. Contains sensitive PII and must remain restricted.
+        meta:
+          contains_pii: true
+          access: restricted
+          trust_safety_review_required: true
+        columns:
+          - name: event_id
+            description: Unique raw event identifier.
+            tests:
+              - not_null
+              - unique
+          - name: payload
+            description: JSON payload containing sensitive user personal data.
+            tests:
+              - not_null
+          - name: loaded_at
+            description: Timestamp when the record landed in the warehouse.

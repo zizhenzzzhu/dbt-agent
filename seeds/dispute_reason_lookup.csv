@@ -1,0 +1,6 @@
+dispute_reason,dispute_reason_description
+fraud,Cardholder reported unauthorized or fraudulent activity
+product_not_received,Cardholder reports goods or services were not received
+duplicate,Cardholder reports duplicate processing
+credit_not_processed,Cardholder reports an expected credit was not processed
+

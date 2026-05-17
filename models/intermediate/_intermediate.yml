@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_card_transaction_activity
+    description: Reusable transaction activity aggregations at the card grain.
+    columns:
+      - name: card_id
+        description: Card identifier.
+        tests:
+          - not_null
+          - unique
+      - name: transaction_count
+        description: Number of transactions attempted on the card.
+      - name: approved_transaction_count
+        description: Number of approved transactions.
+      - name: declined_transaction_count
+        description: Number of declined transactions.
+      - name: approved_amount
+        description: Sum of approved transaction amounts.
+      - name: first_transaction_at
+        description: Timestamp of the first transaction.
+      - name: most_recent_transaction_at
+        description: Timestamp of the most recent transaction.
+
+  - name: int_transaction_dispute_flags
+    description: Transaction-level dispute flags and dispute counts.
+    columns:
+      - name: transaction_id
+        description: Unique transaction identifier.
+        tests:
+          - not_null
+          - unique
+      - name: card_id
+        description: Card used for the transaction.
+      - name: user_id
+        description: User associated with the transaction.
+      - name: amount
+        description: Transaction amount.
+      - name: currency
+        description: ISO currency code.
+      - name: transaction_status
+        description: Normalized transaction status.
+      - name: authorization_result
+        description: Authorization decision returned by the processor.
+      - name: transaction_at
+        description: Transaction timestamp.
+      - name: dispute_count
+        description: Number of disputes connected to the transaction.
+      - name: has_dispute
+        description: Whether the transaction has at least one dispute.
+      - name: most_recent_dispute_opened_at
+        description: Most recent dispute opened timestamp for the transaction.
+

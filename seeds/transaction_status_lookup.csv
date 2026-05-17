@@ -1,0 +1,6 @@
+transaction_status,transaction_status_description
+approved,Transaction was authorized and approved
+declined,Transaction was rejected by authorization controls
+reversed,Transaction was reversed after authorization
+pending,Transaction is awaiting final state
+

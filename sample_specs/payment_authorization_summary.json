@@ -1,0 +1,31 @@
+{
+  "name": "payment_authorization_summary",
+  "layer": "mart",
+  "description": "Business-facing payment authorization summary by card and transaction status.",
+  "business_purpose": "Expose card payment authorization trends to operations and risk teams.",
+  "dependencies": [
+    "core_transactions"
+  ],
+  "columns": [
+    {
+      "name": "card_id",
+      "description": "Card identifier.",
+      "tests": [
+        "not_null"
+      ]
+    },
+    {
+      "name": "transaction_status",
+      "description": "Normalized transaction status."
+    },
+    {
+      "name": "transaction_count",
+      "description": "Number of transactions."
+    },
+    {
+      "name": "approved_amount",
+      "description": "Approved transaction amount."
+    }
+  ]
+}
+
